@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inversion-v1';
+const CACHE_NAME = 'inversion-v2';
 const SHELL_URLS = ['/', '/game', '/manifest.json', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

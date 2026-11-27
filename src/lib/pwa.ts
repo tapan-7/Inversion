@@ -48,10 +48,9 @@ export function isIosSafari(): boolean {
   return /iPad|iPhone|iPod/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
 }
 
-/** True when the user is in a browser and can install the PWA (native prompt or iOS). */
+/** True when the user is in a browser (not already running as an installed app). */
 export function canInstallApp(): boolean {
-  if (isStandaloneApp()) return false;
-  return deferredPrompt !== null || isIosSafari();
+  return !isStandaloneApp();
 }
 
 export function onInstallAvailabilityChange(cb: () => void): () => void {

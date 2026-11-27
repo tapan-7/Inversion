@@ -189,13 +189,17 @@ export class MenuScene extends Phaser.Scene {
     hit.on("pointerout", () => label.setTint(PALETTE.cyanAccent));
     hit.on("pointerdown", async () => {
       const result = await promptInstallApp();
-      if (result === "ios") {
+      if (result === "ios" || result === "unavailable") {
+        const msg =
+          result === "ios"
+            ? "TAP SHARE -> ADD TO HOME SCREEN"
+            : "BROWSER MENU -> ADD TO HOME SCREEN";
         const tip = this.add
           .bitmapText(
             this.scale.width / 2,
             GAME_HEIGHT - 36,
             PIXEL_FONT_KEY,
-            "TAP SHARE -> ADD TO HOME SCREEN",
+            msg,
           )
           .setOrigin(0.5)
           .setTint(PALETTE.white)
