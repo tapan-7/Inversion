@@ -7,6 +7,7 @@ import { PALETTE } from '../world/Palette';
 import { PIXEL_FONT_KEY } from '../world/PixelFont';
 import type { LevelSceneData } from './LevelScene';
 import { restartOnResize } from '../ui/relayout';
+import { shouldShowTouchControls } from '../ui/TouchControls';
 
 /** Pause overlay. The level scene is paused underneath and resumed when this closes. */
 export class PauseScene extends Phaser.Scene {
@@ -47,11 +48,13 @@ export class PauseScene extends Phaser.Scene {
       { y: 104, rowHeight: 30, depth: depth + 1, width: 220 },
     );
 
-    this.add
-      .bitmapText(cx, GAME_HEIGHT - 14, PIXEL_FONT_KEY, 'ESC RESUME   M MAIN MENU   R RESTART')
-      .setOrigin(0.5)
-      .setTint(PALETTE.textDim)
-      .setDepth(depth + 1);
+    if (!shouldShowTouchControls(this.game)) {
+      this.add
+        .bitmapText(cx, GAME_HEIGHT - 14, PIXEL_FONT_KEY, 'ESC RESUME   M MAIN MENU   R RESTART')
+        .setOrigin(0.5)
+        .setTint(PALETTE.textDim)
+        .setDepth(depth + 1);
+    }
 
     const keyboard = this.input.keyboard;
     const onEsc = () => this.resume();

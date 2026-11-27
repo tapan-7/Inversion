@@ -5,6 +5,7 @@ import { MenuList } from '../ui/MenuList';
 import { PALETTE } from '../world/Palette';
 import { PIXEL_FONT_KEY } from '../world/PixelFont';
 import { restartOnResize } from '../ui/relayout';
+import { shouldShowTouchControls } from '../ui/TouchControls';
 import type { HowToPlaySceneData } from './HowToPlayScene';
 
 export interface SettingsSceneData {
@@ -81,11 +82,13 @@ export class SettingsScene extends Phaser.Scene {
     );
     void list;
 
-    this.add
-      .bitmapText(cx, GAME_HEIGHT - 16, PIXEL_FONT_KEY, 'UP DOWN SELECT   LEFT RIGHT CHANGE   ESC BACK')
-      .setOrigin(0.5)
-      .setTint(PALETTE.textDim)
-      .setDepth(depth + 1);
+    if (!shouldShowTouchControls(this.game)) {
+      this.add
+        .bitmapText(cx, GAME_HEIGHT - 16, PIXEL_FONT_KEY, 'UP DOWN SELECT   LEFT RIGHT CHANGE   ESC BACK')
+        .setOrigin(0.5)
+        .setTint(PALETTE.textDim)
+        .setDepth(depth + 1);
+    }
 
     this.input.keyboard?.on('keydown-ESC', this.close, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

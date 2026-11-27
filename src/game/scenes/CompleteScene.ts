@@ -4,6 +4,7 @@ import { formatTime } from '../systems/ProgressManager';
 import { PALETTE } from '../world/Palette';
 import { PIXEL_FONT_KEY } from '../world/PixelFont';
 import { restartOnResize } from '../ui/relayout';
+import { shouldShowTouchControls } from '../ui/TouchControls';
 
 export interface CompleteData {
   levelId: string;
@@ -77,7 +78,9 @@ export class CompleteScene extends Phaser.Scene {
       this.makeButton(cx - 60, 180, 'REPLAY', () => this.replay());
       this.makeButton(cx + 60, 180, 'MENU', () => this.menu());
     }
-    text(GAME_HEIGHT - 14, d.next ? 'ENTER NEXT CHAPTER   R REPLAY   ESC MENU' : 'ENTER REPLAY   ESC MENU', 1, PALETTE.textDim);
+    if (!shouldShowTouchControls(this.game)) {
+      text(GAME_HEIGHT - 14, d.next ? 'ENTER NEXT CHAPTER   R REPLAY   ESC MENU' : 'ENTER REPLAY   ESC MENU', 1, PALETTE.textDim);
+    }
 
     this.input.keyboard?.on('keydown-ENTER', primary);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

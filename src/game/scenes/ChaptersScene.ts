@@ -6,6 +6,7 @@ import { MenuList } from '../ui/MenuList';
 import { PALETTE } from '../world/Palette';
 import { PIXEL_FONT_KEY } from '../world/PixelFont';
 import { restartOnResize } from '../ui/relayout';
+import { shouldShowTouchControls } from '../ui/TouchControls';
 
 /** Chapter select. A chapter opens once the one before it has been finished. */
 export class ChaptersScene extends Phaser.Scene {
@@ -56,7 +57,14 @@ export class ChaptersScene extends Phaser.Scene {
     );
 
     this.add
-      .bitmapText(cx, GAME_HEIGHT - 14, PIXEL_FONT_KEY, 'UP DOWN SELECT   ENTER PLAY   ESC BACK   * FINISHED')
+      .bitmapText(
+        cx,
+        GAME_HEIGHT - 14,
+        PIXEL_FONT_KEY,
+        shouldShowTouchControls(this.game)
+          ? 'TAP TO SELECT   * FINISHED'
+          : 'UP DOWN SELECT   ENTER PLAY   ESC BACK   * FINISHED',
+      )
       .setOrigin(0.5)
       .setTint(PALETTE.textDim)
       .setDepth(depth + 1);
