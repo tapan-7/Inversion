@@ -3,6 +3,7 @@ import { DEPTH, GAME_HEIGHT, SCENE } from '../constants';
 import { PALETTE } from '../world/Palette';
 import { PIXEL_FONT_KEY } from '../world/PixelFont';
 import { restartOnResize } from '../ui/relayout';
+import { shouldShowTouchControls } from '../ui/TouchControls';
 
 export interface HowToPlaySceneData {
   returnTo: string;
@@ -126,6 +127,44 @@ const WORLD_MECHANICS: ControlCardData[] = [
   },
 ];
 
+const MOBILE_ESSENTIAL_CONTROLS: ControlCardData[] = [
+  {
+    num: '01',
+    pill: '< / >',
+    pillWidth: 38,
+    title: 'MOVE',
+    desc: 'Tap or slide left / right buttons',
+    accent: PALETTE.cyanAccent,
+  },
+  {
+    num: '02',
+    pill: 'JUMP',
+    pillWidth: 38,
+    title: 'JUMP',
+    desc: 'Tap for hop - Hold for high jump',
+    accent: PALETTE.cyanAccent,
+  },
+];
+
+const MOBILE_WORLD_MECHANICS: ControlCardData[] = [
+  {
+    num: '03',
+    pill: 'INVERT',
+    pillWidth: 46,
+    title: 'INVERT',
+    desc: 'Tap Invert button to switch worlds',
+    accent: PALETTE.energyGlow,
+  },
+  {
+    num: '04',
+    pill: 'INVERT',
+    pillWidth: 46,
+    title: 'AIR FLIP',
+    desc: 'Tap Invert mid-air to cross gaps',
+    accent: PALETTE.energyGlow,
+  },
+];
+
 const TIPS = [
   'Watch both worlds: solid walls block your switch.',
   'Tap Jump for a short hop, hold Jump for maximum height.',
@@ -186,13 +225,17 @@ export class HowToPlayScene extends Phaser.Scene {
     const ROW1_Y = 44;
     const ROW2_Y = ROW1_Y + CARD_H + 6;
 
+    const touch = shouldShowTouchControls(this.game);
+    const essentialControls = touch ? MOBILE_ESSENTIAL_CONTROLS : ESSENTIAL_CONTROLS;
+    const worldMechanics = touch ? MOBILE_WORLD_MECHANICS : WORLD_MECHANICS;
+
     // Row 1: Essential Controls (Cyan)
-    this.renderCard(ESSENTIAL_CONTROLS[0], GRID_X, ROW1_Y, CARD_W, CARD_H, D + 2);
-    this.renderCard(ESSENTIAL_CONTROLS[1], GRID_X + CARD_W + GAP_X, ROW1_Y, CARD_W, CARD_H, D + 2);
+    this.renderCard(essentialControls[0], GRID_X, ROW1_Y, CARD_W, CARD_H, D + 2);
+    this.renderCard(essentialControls[1], GRID_X + CARD_W + GAP_X, ROW1_Y, CARD_W, CARD_H, D + 2);
 
     // Row 2: World Mechanics (Energy Glow)
-    this.renderCard(WORLD_MECHANICS[0], GRID_X, ROW2_Y, CARD_W, CARD_H, D + 2);
-    this.renderCard(WORLD_MECHANICS[1], GRID_X + CARD_W + GAP_X, ROW2_Y, CARD_W, CARD_H, D + 2);
+    this.renderCard(worldMechanics[0], GRID_X, ROW2_Y, CARD_W, CARD_H, D + 2);
+    this.renderCard(worldMechanics[1], GRID_X + CARD_W + GAP_X, ROW2_Y, CARD_W, CARD_H, D + 2);
 
     // ── Tips Panel ────────────────────────────────────────────────────────────
     const TIPS_Y = ROW2_Y + CARD_H + 8;
@@ -241,7 +284,7 @@ export class HowToPlayScene extends Phaser.Scene {
 
     // ── Footer Hint ───────────────────────────────────────────────────────────
     this.add
-      .bitmapText(CX, SH - 8, PIXEL_FONT_KEY, 'ESC TO CLOSE')
+      .bitmapText(CX, SH - 8, PIXEL_FONT_KEY, touch ? 'TAP < BACK TO CLOSE' : 'ESC TO CLOSE')
       .setOrigin(0.5, 1)
       .setTint(PALETTE.textMuted)
       .setScale(1)

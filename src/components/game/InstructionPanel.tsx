@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 
 export interface InstructionPanelProps {
   isOpen: boolean;
@@ -8,6 +8,14 @@ export interface InstructionPanelProps {
 }
 
 export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): ReactElement | null {
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    setIsTouch(coarse || navigator.maxTouchPoints > 0);
+  }, []);
+
   if (!isOpen) return null;
 
   return (
@@ -23,7 +31,7 @@ export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): Re
             onClick={onClose}
             className="text-xs text-text-muted hover:text-white px-2 py-0.5 border border-text-muted/40 hover:border-white rounded transition-colors"
           >
-            [X] ESC
+            {isTouch ? '[X] CLOSE' : '[X] ESC'}
           </button>
         </div>
 
@@ -34,11 +42,13 @@ export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): Re
             <div className="flex items-center justify-between text-[11px] mb-1">
               <span className="text-cyan-accent font-bold">01</span>
               <span className="px-1.5 py-0.5 bg-stone-shadow border border-cyan-accent text-cyan-accent rounded text-[10px]">
-                A / D
+                {isTouch ? '< / >' : 'A / D'}
               </span>
             </div>
             <div className="text-white text-xs font-bold">MOVE</div>
-            <div className="text-text-subtle text-[10px]">Walk left / right (or Arrows)</div>
+            <div className="text-text-subtle text-[10px]">
+              {isTouch ? 'Tap or slide left / right buttons' : 'Walk left / right (or Arrows)'}
+            </div>
           </div>
 
           {/* Card 02 */}
@@ -46,7 +56,7 @@ export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): Re
             <div className="flex items-center justify-between text-[11px] mb-1">
               <span className="text-cyan-accent font-bold">02</span>
               <span className="px-1.5 py-0.5 bg-stone-shadow border border-cyan-accent text-cyan-accent rounded text-[10px]">
-                W / Z
+                {isTouch ? 'JUMP' : 'W / Z'}
               </span>
             </div>
             <div className="text-white text-xs font-bold">JUMP</div>
@@ -58,11 +68,13 @@ export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): Re
             <div className="flex items-center justify-between text-[11px] mb-1">
               <span className="text-energy-glow font-bold">03</span>
               <span className="px-1.5 py-0.5 bg-stone-shadow border border-energy-glow text-energy-glow rounded text-[10px]">
-                SPACE
+                {isTouch ? 'INVERT' : 'SPACE'}
               </span>
             </div>
             <div className="text-white text-xs font-bold">INVERT</div>
-            <div className="text-text-purple text-[10px]">Switch between worlds</div>
+            <div className="text-text-purple text-[10px]">
+              {isTouch ? 'Tap Invert button to switch worlds' : 'Switch between worlds'}
+            </div>
           </div>
 
           {/* Card 04 */}
@@ -70,11 +82,13 @@ export function InstructionPanel({ isOpen, onClose }: InstructionPanelProps): Re
             <div className="flex items-center justify-between text-[11px] mb-1">
               <span className="text-energy-glow font-bold">04</span>
               <span className="px-1.5 py-0.5 bg-stone-shadow border border-energy-glow text-energy-glow rounded text-[10px]">
-                SPACE
+                {isTouch ? 'INVERT' : 'SPACE'}
               </span>
             </div>
             <div className="text-white text-xs font-bold">AIR FLIP</div>
-            <div className="text-text-purple text-[10px]">Switch mid-air to cross gaps</div>
+            <div className="text-text-purple text-[10px]">
+              {isTouch ? 'Tap Invert mid-air to cross gaps' : 'Switch mid-air to cross gaps'}
+            </div>
           </div>
         </div>
 
