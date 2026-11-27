@@ -12,8 +12,10 @@ import { restartOnResize } from "../ui/relayout";
 import type { HowToPlaySceneData } from "./HowToPlayScene";
 import {
   canInstallApp,
+  isStandaloneApp,
   onInstallAvailabilityChange,
   promptInstallApp,
+  quitApp,
 } from "../../lib/pwa";
 
 export class MenuScene extends Phaser.Scene {
@@ -166,11 +168,17 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private addInstallButton(): () => void {
+    const standalone = isStandaloneApp();
     const y = GAME_HEIGHT - 18;
     const label = this.add
-      .bitmapText(this.scale.width - 10, y, PIXEL_FONT_KEY, "INSTALL APP")
+      .bitmapText(
+        this.scale.width - 10,
+        y,
+        PIXEL_FONT_KEY,
+        standalone ? "QUIT GAME" : "INSTALL APP",
+      )
       .setOrigin(1, 0)
-      .setTint(PALETTE.cyanAccent)
+      .setTint(standalone ? PALETTE.textMuted : PALETTE.cyanAccent)
       .setDepth(10);
     const hit = this.add
       .zone(this.scale.width - 6, y - 2, label.width + 16, 18)
@@ -178,7 +186,10 @@ export class MenuScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true });
 
     const sync = () => {
-      const show = canInstallApp();
+      const isApp = isStandaloneApp();
+      const show = isApp || canInstallApp();
+      label.setText(isApp ? "QUIT GAME" : "INSTALL APP");
+      label.setTint(isApp ? PALETTE.textMuted : PALETTE.cyanAccent);
       label.setVisible(show);
       hit.setVisible(show);
       if (hit.input) hit.input.enabled = show;
@@ -186,8 +197,31 @@ export class MenuScene extends Phaser.Scene {
     sync();
 
     hit.on("pointerover", () => label.setTint(PALETTE.white));
-    hit.on("pointerout", () => label.setTint(PALETTE.cyanAccent));
+    hit.on("pointerout", () =>
+      label.setTint(isStandaloneApp() ? PALETTE.textMuted : PALETTE.cyanAccent),
+    );
     hit.on("pointerdown", async () => {
+      if (isStandaloneApp()) {
+        const closed = await quitApp();
+        if (!closed) {
+          const msg = shouldShowTouchControls(this.game)
+            ? "SWIPE UP OR PRESS HOME TO EXIT"
+            : "CLOSE WINDOW TO EXIT";
+          const tip = this.add
+            .bitmapText(
+              this.scale.width / 2,
+              GAME_HEIGHT - 36,
+              PIXEL_FONT_KEY,
+              msg,
+            )
+            .setOrigin(0.5)
+            .setTint(PALETTE.white)
+            .setDepth(12);
+          this.time.delayedCall(3000, () => tip.destroy());
+        }
+        return;
+      }
+
       const result = await promptInstallApp();
       if (result === "ios" || result === "unavailable") {
         const msg =

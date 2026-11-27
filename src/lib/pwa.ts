@@ -90,3 +90,15 @@ export async function promptInstallApp(): Promise<'accepted' | 'dismissed' | 'io
   return 'unavailable';
 }
 
+/** Attempts to exit fullscreen and close the installed app window. */
+export async function quitApp(): Promise<boolean> {
+  if (typeof document !== 'undefined' && document.fullscreenElement) {
+    await document.exitFullscreen().catch(() => {});
+  }
+  if (typeof window !== 'undefined') {
+    window.close();
+    return window.closed;
+  }
+  return false;
+}
+
