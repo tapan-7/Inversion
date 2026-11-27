@@ -1,0 +1,79 @@
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+let deferredPrompt: BeforeInstallPromptEvent | null = null;
+let installed = false;
+const listeners = new Set<() => void>();
+
+function notify(): void {
+  listeners.forEach((cb) => cb());
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e: Event) => {
+    e.preventDefault();
+    deferredPrompt = e as BeforeInstallPromptEvent;
+    notify();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installed = true;
+    deferredPrompt = null;
+    notify();
+  });
+
+  if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+}
+
+export function isStandaloneApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (installed) return true;
+  const nav = window.navigator as Navigator & { standalone?: boolean };
+  return (
+    nav.standalone === true ||
+    window.matchMedia?.('(display-mode: standalone)').matches === true ||
+    window.matchMedia?.('(display-mode: fullscreen)').matches === true
+  );
+}
+
+export function isIosSafari(): boolean {
+  if (typeof window === 'undefined') return false;
+  const ua = window.navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+}
+
+/** True when the user is in a browser and can install the PWA (native prompt or iOS). */
+export function canInstallApp(): boolean {
+  if (isStandaloneApp()) return false;
+  return deferredPrompt !== null || isIosSafari();
+}
+
+export function onInstallAvailabilityChange(cb: () => void): () => void {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
+/** Triggers the native install prompt, or returns `'ios'` if iOS manual instructions are needed. */
+export async function promptInstallApp(): Promise<'accepted' | 'dismissed' | 'ios' | 'unavailable'> {
+  if (deferredPrompt) {
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installed = true;
+      deferredPrompt = null;
+      notify();
+    }
+    return outcome;
+  }
+  if (isIosSafari() && !isStandaloneApp()) {
+    return 'ios';
+  }
+  return 'unavailable';
+}
+
