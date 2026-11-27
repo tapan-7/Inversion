@@ -29,6 +29,20 @@ if (typeof window !== 'undefined') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
   }
+
+  // Request immersive fullscreen (hide status & nav bars) on first tap on mobile
+  const isTouchDevice =
+    window.matchMedia?.('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  if (isTouchDevice) {
+    const enterFullscreen = () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) {
+        el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      }
+      window.removeEventListener('pointerdown', enterFullscreen);
+    };
+    window.addEventListener('pointerdown', enterFullscreen, { passive: true });
+  }
 }
 
 export function isStandaloneApp(): boolean {
