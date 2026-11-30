@@ -13,6 +13,7 @@ import { PreloadScene } from '../scenes/PreloadScene';
 import { SettingsScene } from '../scenes/SettingsScene';
 import { HowToPlayScene } from '../scenes/HowToPlayScene';
 import { UIScene } from '../scenes/UIScene';
+import { GameOverScene } from '../scenes/GameOverScene';
 
 export function createGameConfig(parent: string | HTMLElement = 'game'): Phaser.Types.Core.GameConfig {
   const isBrowser = typeof window !== 'undefined';
@@ -61,6 +62,7 @@ export function createGameConfig(parent: string | HTMLElement = 'game'): Phaser.
       HowToPlayScene,
       EndingScene,
       ChaptersScene,
+      GameOverScene,
     ],
   };
 }

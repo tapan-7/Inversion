@@ -42,7 +42,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [fragments, setFragments] = useState<{ found: number; total: number }>({ found: 0, total: 0 });
   const [lives, setLives] = useState<number>(DEFAULT_LIVES);
   const [chapterTitle] = useState('THE FORGOTTEN GATE');
-  const [levelId] = useState('chapter1');
+  const [levelId, setLevelId] = useState('chapter1');
   const [isPaused, setIsPaused] = useState(false);
   const [activeTip, setActiveTip] = useState<TipPayload | null>(null);
   const [volume, setVolumeState] = useState(settings.data.volume);
@@ -61,7 +61,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setGameState(GameState.MENU);
     });
 
-    const unsubStart = gameEvents.on(GameEvent.GAME_STARTED, () => {
+    const unsubStart = gameEvents.on(GameEvent.GAME_STARTED, (payload) => {
+      if (payload?.levelId) setLevelId(payload.levelId);
       setGameState(GameState.PLAYING);
       setIsPaused(false);
     });
@@ -135,9 +136,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setIsPaused(false);
     setGameState(GameState.PLAYING);
     setLives(DEFAULT_LIVES);
-    progress.startRun('chapter1');
-    gameEvents.emit(GameEvent.REQUEST_RESTART, { chapter: 'chapter1' });
-  }, []);
+    progress.startRun(levelId);
+    gameEvents.emit(GameEvent.REQUEST_RESTART, { chapter: levelId });
+  }, [levelId]);
 
   const goToMenu = useCallback(() => {
     setIsPaused(false);

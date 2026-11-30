@@ -10,5 +10,6 @@ export enum GameScene {
   HOW_TO_PLAY = 'HowToPlay',
   ENDING = 'Ending',
   CHAPTERS = 'Chapters',
+  GAME_OVER = 'GameOver',
 }
 

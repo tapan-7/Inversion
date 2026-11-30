@@ -17,6 +17,7 @@ export const SCENE = {
   HowToPlay: GameScene.HOW_TO_PLAY,
   Ending: GameScene.ENDING,
   Chapters: GameScene.CHAPTERS,
+  GameOver: GameScene.GAME_OVER,
 } as const;
 
 export const GAME_EVENT = {

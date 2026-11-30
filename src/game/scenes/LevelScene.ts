@@ -273,6 +273,8 @@ export class LevelScene extends Phaser.Scene {
       if (this.config.persistent) {
         progress.clearRun();
       }
+      this.scene.pause();
+      this.scene.launch(SCENE.GameOver, { levelId: this.config.id });
       this.game.events.emit(GAME_EVENT.GameOver, { reason });
       return;
     }
