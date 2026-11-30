@@ -8,13 +8,13 @@ const nextConfig: NextConfig = {
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,
-      phaser: 'phaser/dist/phaser.js',
+      phaser: 'phaser/dist/phaser.min.js',
     };
     return config;
   },
   turbopack: {
     resolveAlias: {
-      phaser: 'phaser/dist/phaser.js',
+      phaser: 'phaser/dist/phaser.min.js',
     },
   },
 };
