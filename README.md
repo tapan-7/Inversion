@@ -1,43 +1,49 @@
-# Inversion: Echoes of Two Worlds
+<div align="center">
+  <img src="public/favicon.svg" alt="Inversion Logo" width="64" height="64" />
+  <h1>Inversion: Echoes of Two Worlds</h1>
+  <p><strong>A 2D atmospheric pixel-art puzzle-platformer across two intertwined dimensions.</strong></p>
 
-A 2D atmospheric pixel-art puzzle-platformer across two intertwined dimensions — **Forgotten** and **Awakening** — playable on desktop and mobile browsers (and installable as an offline-ready PWA).
+  <p>
+    <a href="https://inversion-sand.vercel.app/">
+      <img src="https://img.shields.io/badge/Play%20Online-inversion--sand.vercel.app-4fe3e8?style=for-the-badge&logo=vercel&logoColor=101a32" alt="Play Online" />
+    </a>
+  </p>
 
-**Play Online:** [https://inversion-sand.vercel.app/](https://inversion-sand.vercel.app/)
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-16-101a32?style=flat-square&logo=next.js" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/Phaser-3.90-673e9b?style=flat-square" alt="Phaser 3.90" />
+    <img src="https://img.shields.io/badge/TypeScript-Strict-263c61?style=flat-square&logo=typescript" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind%20CSS-v4-4fe3e8?style=flat-square&logo=tailwindcss&logoColor=101a32" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/PWA-Offline%20Ready-c27aff?style=flat-square" alt="PWA" />
+  </p>
 
----
-
-## About the Game
-
-In **Inversion**, you navigate a fractured world that exists in two parallel states at once:
-
-- **Forgotten** (deep navy & slate): Quiet, shadowed ruins where Watchers cannot harm you.
-- **Awakening** (purple & cyan energy): Restores energy bridges and hidden platforms, while awakening patrolling **Watchers**.
-
-Switch dimensions at any time — even mid-jump — to phase through walls, cross energy bridges, evade Watchers, solve crystal sequence locks, and collect all **3 Echo Fragments** in each chapter to unlock the exit portal.
-
-### Key Features
-
-- **5 Hand-Crafted Chapters**:
-  1. *The Forgotten Gate* — Learn dimension-switching and basic platforming.
-  2. *Alternating Stairs* — Mid-air dimension swaps and your first Watcher.
-  3. *The Watcher* — Crumbling platforms, spike pits, energy bridges, and patrolling Watchers.
-  4. *The Echo Sequence* — Crystal sequence puzzles combined with platforming hazards.
-  5. *The Collapse* — High-stakes escape across collapsing terrain.
-- **3-Lives System & Checkpoints**: Start each run with 3 lives, respawn at lit checkpoints, and earn a bonus life when collecting all 3 Echo Fragments in a chapter.
-- **Procedural Pixel Art & Audio**: All sprites, tiles, parallax backgrounds, particles, and Web Audio synth music/SFX are generated in-engine.
-- **Desktop & Mobile Support**: Keyboard controls on desktop, responsive touch controls in landscape mode on mobile, and **Install App** PWA support with offline caching.
+  <br />
+  <img src="docs/screenshots/chapter1-forgotten-gate.png" alt="Inversion Gameplay" width="760" />
+</div>
 
 ---
 
-## Screenshots
+## Two Worlds, One Reality
 
-| Chapter 1 — The Forgotten Gate | Chapter 3 — Awakening Dimension |
-| :---: | :---: |
-| ![Chapter 1: The Forgotten Gate](docs/screenshots/chapter1-forgotten-gate.png) | ![Chapter 3: Awakening](docs/screenshots/chapter3-awakening.png) |
+In **Inversion**, you navigate a fractured world existing in two parallel states at once. Switch dimensions at any time — even mid-jump — to phase through walls, cross energy bridges, evade patrolling **Watchers**, and collect all **3 Echo Fragments** in each chapter to unlock the exit portal.
 
-| Chapter 3 — Forgotten & Crumbling Stones | Chapter 4 — The Echo Sequence |
+| Forgotten Dimension | Awakening Dimension |
 | :---: | :---: |
-| ![Chapter 3: Forgotten](docs/screenshots/chapter3-forgotten.png) | ![Chapter 4: The Echo Sequence](docs/screenshots/chapter4-echo-sequence.png) |
+| ![Forgotten Dimension](docs/screenshots/chapter3-awakening.png) | ![Awakening Dimension](docs/screenshots/chapter1-forgotten-gate.png) |
+| Deep navy ruins where **Watchers** cannot harm you. | Restores energy bridges and platforms, while awakening **Watchers**. |
+
+---
+
+## Inside the Chapters
+
+- **5 Hand-Crafted Chapters** — Progress from basic dimension-switching (*The Forgotten Gate*) to Watchers & spike pits (*The Watcher*), crystal sequence puzzles (*The Echo Sequence*), and collapsing terrain (*The Collapse*).
+- **3-Lives System & Checkpoints** — Start each run with 3 lives, respawn at lit checkpoints, and earn a bonus life when collecting all 3 Echo Fragments in a chapter.
+- **100% Procedural Pixel Art & Audio** — All sprites, tiles, parallax mountains, particles, and Web Audio synth music/SFX are generated in-engine.
+- **Cross-Platform & Installable** — Keyboard controls on desktop, responsive touch controls in landscape mode on mobile, and **Install App** PWA support with offline caching.
+
+| Hazards & Watchers | Crystal Sequence Puzzles |
+| :---: | :---: |
+| ![Chapter 03: The Watcher](docs/screenshots/chapter3-forgotten.png) | ![Chapter 04: The Echo Sequence](docs/screenshots/chapter4-echo-sequence.png) |
 
 ---
 
@@ -46,7 +52,7 @@ Switch dimensions at any time — even mid-jump — to phase through walls, cros
 | Action | Desktop | Mobile (Touch) |
 | :--- | :--- | :--- |
 | **Move** | `A` / `D` or `Left` / `Right` | `<` / `>` buttons (tap or slide) |
-| **Jump** | `W` / `Z` / `Up` (tap for hop, hold for high jump) | `JUMP` button |
+| **Jump** | `W` / `Z` / `Up` *(tap for hop, hold for high jump)* | `JUMP` button |
 | **Switch Dimension** | `Space` | `INVERT` button |
 | **Pause** | `Esc` | Top-left Pause icon |
 
@@ -63,7 +69,7 @@ Switch dimensions at any time — even mid-jump — to phase through walls, cros
 
 ---
 
-## Getting Started
+## Local Development
 
 ```bash
 # Install dependencies
