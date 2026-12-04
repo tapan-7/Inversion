@@ -18,36 +18,27 @@
   </p>
 
   <br />
-  <img src="docs/screenshots/chapter1-forgotten-gate.png" alt="Inversion Gameplay" width="760" />
+  <img src="docs/screenshots/menu.png" alt="Inversion Main Menu" width="760" />
 </div>
 
 ---
 
-## Two Worlds, One Reality
+## What It's All About
 
-In **Inversion**, you navigate a fractured world existing in two parallel states at once. Switch dimensions at any time — even mid-jump — to phase through walls, cross energy bridges, evade patrolling **Watchers**, and collect all **3 Echo Fragments** in each chapter to unlock the exit portal.
+In **Inversion**, you navigate a fractured world that exists in two parallel states at once. Switch dimensions at any time — even mid-jump — to phase through walls, cross energy bridges, evade patrolling **Watchers**, and collect all **3 Echo Fragments** in each chapter to unlock the exit portal.
 
 | Forgotten Dimension | Awakening Dimension |
 | :---: | :---: |
-| ![Forgotten Dimension](docs/screenshots/chapter3-awakening.png) | ![Awakening Dimension](docs/screenshots/chapter1-forgotten-gate.png) |
+| ![Forgotten Dimension](docs/screenshots/chapter1-forgotten.png) | ![Awakening Dimension](docs/screenshots/chapter1-awakening.png) |
 | Deep navy ruins where **Watchers** cannot harm you. | Restores energy bridges and platforms, while awakening **Watchers**. |
 
 ---
 
-## Inside the Chapters
+## How to Play
 
 - **5 Hand-Crafted Chapters** — Progress from basic dimension-switching (*The Forgotten Gate*) to Watchers & spike pits (*The Watcher*), crystal sequence puzzles (*The Echo Sequence*), and collapsing terrain (*The Collapse*).
 - **3-Lives System & Checkpoints** — Start each run with 3 lives, respawn at lit checkpoints, and earn a bonus life when collecting all 3 Echo Fragments in a chapter.
-- **100% Procedural Pixel Art & Audio** — All sprites, tiles, parallax mountains, particles, and Web Audio synth music/SFX are generated in-engine.
-- **Cross-Platform & Installable** — Keyboard controls on desktop, responsive touch controls in landscape mode on mobile, and **Install App** PWA support with offline caching.
-
-| Hazards & Watchers | Crystal Sequence Puzzles |
-| :---: | :---: |
-| ![Chapter 03: The Watcher](docs/screenshots/chapter3-forgotten.png) | ![Chapter 04: The Echo Sequence](docs/screenshots/chapter4-echo-sequence.png) |
-
----
-
-## Controls
+- **Cross-Platform & Installable** — Play in any desktop or mobile browser, or click **INSTALL APP** in the menu to install it as an offline-ready PWA.
 
 | Action | Desktop | Mobile (Touch) |
 | :--- | :--- | :--- |
@@ -64,7 +55,7 @@ In **Inversion**, you navigate a fractured world existing in two parallel states
 - **Game Engine**: Phaser 3.90 (Arcade Physics, WebGL/Canvas)
 - **Language**: TypeScript (Strict Mode)
 - **Styling**: Tailwind CSS v4
-- **Audio**: Web Audio API procedural synthesis (`src/game/systems/AudioEngine.ts`)
+- **Audio & Art**: 100% procedural pixel art and Web Audio synth (`src/game/systems/AudioEngine.ts`)
 - **PWA & Persistence**: Service Worker (`public/sw.js`), Web App Manifest (`public/manifest.json`), and `localStorage`
 
 ---
